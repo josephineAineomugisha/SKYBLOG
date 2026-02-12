@@ -1,0 +1,28 @@
+.container.mt-5
+    h2.text-center.mb-4 Blog List
+    table.table.table-striped
+      thead
+        tr
+          th Author Name
+          th Location
+          th Content
+          th Date
+          th Update
+          th Delete
+      tbody
+        if blogs.length
+          each blog in blogs
+            tr
+              td #{blog.authorName}
+              td #{blog.location}
+              td #{blog.blogcontent}
+              td #{blog.date.toDateString()}
+              td 
+                a.btn.btn-warning(href="/updateblog/" + blog._id) Update
+              td
+                form(method="POST" action="/deleteblog")
+                  input(type="hidden" name="id" value=blog._id)
+                  button.btn.btn-danger(type="submit") Delete
+        else
+          tr
+            td(colspan="6") No blogs found.

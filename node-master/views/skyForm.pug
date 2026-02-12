@@ -1,0 +1,36 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Farmer login form
+  link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css' rel='stylesheet' integrity='sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr' crossorigin='anonymous')
+h1.my-3.text-center register blog
+nav.navbar.navbar-expand-lg.bg-body-tertiary.container.my-2
+  .container-fluid
+    a.navbar-brand(href='#') Navbar
+    button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav' aria-controls='navbarNav' aria-expanded='false' aria-label='Toggle navigation')
+      span.navbar-toggler-icon
+    #navbarNav.collapse.navbar-collapse
+      ul.navbar-nav
+        li.nav-item
+          a.nav-link.active(aria-current='page' href='#') Home
+        li.nav-item
+          a.nav-link(href='#') Features
+        li.nav-item
+          a.nav-link(href='#') Pricing
+form.container(action="/skyBlog" method="post")
+  .mb-3
+    label.form-label(for='exampleInputEmail1') Author name
+    input#exampleInputEmail1.form-control(type='text' aria-describedby='emailHelp' name="authorName")
+    #emailHelp.form-text 
+    .mb-3
+    label.form-label(for='location') Enter Location
+    input#location.form-control(type='text' name="location")
+  .mb-3
+    label.form-label(for='exampleInputPa1') About Blog
+    input#exampleInputPassword1.form-control(type='textarea' name="blogcontent")
+    label.form-label(for='exampleNIN') Enter Date
+    input#exampleNIN.form-control(type='date' name="date")
+
+  a(href="/blogs") See all blogs
+  button.btn.btn-primary(type='submit') Submit
